@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Productivity Analytics Tracker",
+  "description": "Track focused website time and sync productivity analytics to the dashboard.",
+  "version": "1.0.0",
+  "permissions": ["alarms", "idle", "storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*", "http://localhost:5000/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Productivity Analytics",
+    "default_popup": "popup/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/activity.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
